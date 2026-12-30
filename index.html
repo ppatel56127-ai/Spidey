@@ -1,1 +1,52 @@
-
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For You 🕷️</title>
+<style>
+*{box-sizing:border-box;font-family:Georgia,serif}
+body{margin:0;min-height:100vh;background:url('444598b76d477e93374316256f782c53.jpg') center/cover fixed #fff;color:#40060d;text-align:center;padding:20px}
+.card{max-width:520px;margin:30px auto;background:rgba(255,255,255,.88);border:2px solid #a41623;border-radius:24px;padding:24px;box-shadow:0 10px 30px #0003}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #d88;border-radius:12px;font-size:16px}
+button{background:#b3001b;color:#fff;border:0;padding:13px 24px;border-radius:99px;font-size:17px;margin:8px;cursor:pointer}
+button:active{transform:scale(.96)}
+#env{position:fixed;inset:0;background:#000 url('bbec9c894b6a408bff27850fde6cfc48.jpg') center/contain no-repeat;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:70px;cursor:pointer}
+#env h2{text-shadow:0 2px 10px #000;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.hidden{display:none}
+.gwen{width:min(88vw,420px);border-radius:24px;animation:pop .7s}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+.rose{position:fixed;top:-40px;font-size:28px;animation:fall 3s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+.msg{background:url('cd6c137f2c48c14d8e7a51dc5200a3cc.jpg') center/cover;border-radius:20px;min-height:430px;padding:150px 34px 30px;white-space:pre-wrap;font-size:19px;line-height:1.5}
+.reason{background:#fff0f2;border:1px dashed #b3001b;border-radius:16px;padding:16px;margin:12px 0;font-size:18px}
+#no{position:relative;background:#555}
+</style></head><body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replaceAll('-','+').replaceAll('_','/')))));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!location.hash){
+app.innerHTML=`<div class="card"><h1>🕷️ Spidey Surprise</h1><p>Best friend ke liye blank wala, bhar ke link bana</p>
+<input id="f" placeholder="From (tera naam)"><input id="t" placeholder="To (best friend ka naam)">
+<textarea id="m" rows="5" placeholder="Personal message likh yaha..."></textarea>
+<input id="q" placeholder="Last me kya puchna hai? Jaise Best friends forever?">
+<input class="r" placeholder="Reason 1"><input class="r" placeholder="Reason 2"><input class="r" placeholder="Reason 3">
+<button onclick="make()">Create Link ❤️</button><p id="out"></p></div>`;
+}else{
+let d=dec(location.hash.slice(1));
+app.innerHTML=`<div id="env" onclick="surprise()"><h2>For ${esc(d.t)} 🕷️<br>Tap to open</h2></div>
+<div id="s1" class="hidden"><div class="card"><h1>Surpriseee 🌹</h1><img class="gwen" src="20745baa718e1a4f3724c0e6c3a74a8b.jpg"><p>Ye phool sirf tere liye, ${esc(d.t)}</p><button onclick="show('s2')">Open Message 💌</button></div></div>
+<div id="s2" class="hidden"><div class="card"><div class="msg">${esc(d.m)}\n\n— ${esc(d.f)}</div><button onclick="show('s3')">Aur bhi hai 🫢</button></div></div>
+<div id="s3" class="hidden"><div class="card"><h1>Kyuki tu special hai ❤️</h1>${d.r.filter(Boolean).map(x=>`<div class="reason">${esc(x)}</div>`).join('')}<h2>${esc(d.q||'Best friends forever?')}</h2><button onclick="yes()">Yes 😁</button><button id="no" onmouseover="run()" onclick="run()">No</button><h2 id="y"></h2></div></div>`;
+}
+function make(){let d={f:f.value,t:t.value,m:m.value,q:q.value,r:[...document.querySelectorAll('.r')].map(x=>x.value)};
+let link=location.origin+location.pathname+'#'+enc(d);
+out.innerHTML=`<textarea rows="4">${link}</textarea><button onclick="navigator.clipboard.writeText('${link}');this.textContent='Copied 😁'">Copy Link</button>`}
+function surprise(){env.classList.add('hidden');s1.classList.remove('hidden');
+for(let i=0;i<35;i++){let e=document.createElement('div');e.className='rose';e.textContent=['🌹','❤️','🕷️'][i%3];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()+'s';document.body.append(e)}}
+function show(id){['s1','s2','s3'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');scrollTo(0,0)}
+function run(){no.style.left=(Math.random()*160-80)+'px';no.style.top=(Math.random()*80-40)+'px'}
+function yes(){y.textContent='Yeee 😁 Pata tha mujhe! 🕷️❤️'}
+</script></body></html>
