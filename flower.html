@@ -1,107 +1,30 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sky Blue Lily</title>
+<title>Sky Blue Tulip</title>
 <style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 </head><body><canvas id="c"></canvas>
 <script>
 let c=document.getElementById('c'),x=c.getContext('2d'),W,H,t0=Date.now();
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
-let word="skybluelily",wi=0;
+let word="skybluetulip",wi=0;
 let stars=[...Array(70)].map(()=>({x:Math.random(),y:Math.random()*.62,s:Math.random()*1.8}));
-// x, y, size, delay
-let flowers=[[.5,.36,1.35,0],[.24,.47,.85,3800],[.76,.45,.9,4400],[.08,.58,.58,5200],[.93,.59,.62,5700]];
+let flowers=[[.5,.40,1.35,0],[.25,.50,.88,3800],[.75,.48,.92,4400],[.09,.60,.6,5200],[.92,.61,.64,5700]];
 let code=[
-["lily.py","#e0f6ff"],["import turtle as t","#c084fc"],["SKY = (0.22, 0.74, 0.97)","#38bdf8"],
+["tulip.py","#e0f6ff"],["import turtle as t","#c084fc"],["SKY = (0.22, 0.74, 0.97)","#38bdf8"],
 ["PALE = (0.90, 0.98, 1.00)","#bae6fd"],["DEEP = (0.02, 0.45, 0.85)","#0ea5e9"],
-["class Lily:","#facc15"],["    def petal(self, angle, length):","#e2e8f0"],
-["        for i in range(90):","#94a3b8"],["            t.forward(length/90)","#e2e8f0"],
-["            t.left(1.2)","#e2e8f0"],["    def bloom(self):","#e2e8f0"],
-["        for a in [-70,-35,0,35,70]:","#94a3b8"],["            self.petal(a, 180)","#7dd3fc"],
-["pond.reflect(lily)","#38bdf8"],["for flower in lilies:","#c084fc"],
-["    flower.bloom()","#e2e8f0"],["    water.ripple()","#7dd3fc"],
-["t.done()","#facc15"]];
+["class Tulip:","#facc15"],["    def petal(self, tilt, height):","#e2e8f0"],
+["        for i in range(80):","#94a3b8"],["            t.forward(height/80)","#e2e8f0"],
+["            t.left(tilt)","#e2e8f0"],["    def bloom(self):","#e2e8f0"],
+["        for a in [-28,-14,0,14,28]:","#94a3b8"],["            self.petal(a, 150)","#7dd3fc"],
+["pond.reflect(tulip)","#38bdf8"],["for flower in tulips:","#c084fc"],
+["    flower.bloom()","#e2e8f0"],["    water.ripple()","#7dd3fc"],["t.done()","#facc15"]];
 function ch(){return word[wi++%word.length]}
 function ease(p){return 1-Math.pow(1-p,3)}
-function flower(cx,cy,size,open,flip,t){
- let horizon=H*.665;
- let Y=y=>flip?horizon+(horizon-y)*.5:y;
- // stem of letters
+function tulip(cx,cy,size,open,flip,t){
+ let horizon=H*.665, Y=y=>flip?horizon+(horizon-y)*.5:y;
+ // stem
  x.font="9px monospace";
  for(let i=0;i<42;i++){let p=i/42;
-  let sx=cx+Math.sin(p*2.6+t/1100)*12*(1-p)*size;
+  let sx=cx+Math.sin(p*2.4+t/1100)*10*(1-p)*size;
   let sy=horizon+(cy-horizon)*p;
-  x.fillStyle=flip?"rgba(45,212,191,.30)":"#14b8a6";
-  x.fillText(ch(),sx,Y(sy));}
- if(open<=0)return;
- // long drooping lily petals: angle, length, droop
- let petals=[[-3.05,1.05,.55],[-2.45,1.2,.35],[-1.85,1.05,.12],[-1.25,1.05,.12],[-.65,1.2,.35],[-.1,1.05,.55]];
- petals.forEach(pt=>{
-  let a=pt[0]+(1-open)*(.9-Math.abs(pt[0]+1.57))*.55;
-  let len=125*size*pt[1]*open, droop=pt[2];
-  for(let i=0;i<62;i++){let p=i/62;
-   // curve outward then droop down like video
-   let px=cx+Math.cos(a)*len*p;
-   let py=cy+Math.sin(a)*len*p - Math.sin(p*Math.PI)*len*.34 + p*p*len*droop*.55;
-   let width=Math.sin(Math.pow(p,.75)*Math.PI)*len*.17;
-   for(let j=-2;j<=2;j++){
-    if(flip && (i+j)%2) continue;
-    let dx=px+Math.cos(a+1.57)*width*j/2;
-    let dy=py+Math.sin(a+1.57)*width*j/2;
-    x.fillStyle=flip?"rgba(56,189,248,.34)":
-      (j==0?"#f0faff":Math.abs(j)==1?"#7dd3fc":"#0284c7");
-    x.shadowColor="#38bdf8";x.shadowBlur=flip?0:8;
-    x.font=(j==0?10:8)+"px monospace";
-    x.fillText(ch(),dx,Y(dy));}}
- });
- // stamens sticking out with yellow tips
- for(let s=-2;s<=2;s++){
-  let a=-1.57+s*.34, len=118*size*open;
-  for(let i=0;i<30;i++){let p=i/30;
-   let sx=cx+Math.cos(a)*len*p;
-   let sy=cy+Math.sin(a)*len*p+Math.sin(p*2)*8;
-   x.fillStyle=flip?"rgba(186,230,253,.3)":"#e0f6ff";
-   x.font="8px monospace";x.fillText(".",sx,Y(sy));
-   if(i==29){x.fillStyle="#fde68a";x.font="11px monospace";x.fillText("*",sx,Y(sy));}}}
- x.shadowBlur=0;
-}
-function draw(){
- let t=Date.now()-t0;wi=0;
- x.fillStyle="rgba(0,0,6,.5)";x.fillRect(0,0,W,H);
- stars.forEach(s=>{x.fillStyle="white";x.fillRect(s.x*W,s.y*H,s.s,s.s)});
- // zoom: close-up first, then pull back like video
- let zp=ease(Math.min(1,t/4200));
- let zoom=2.45-zp*1.45;
- x.save();
- x.translate(W/2,H*.36);x.scale(zoom,zoom);x.translate(-W/2,-H*.36);
- x.fillStyle="#01030a";x.fillRect(-W,H*.665,W*3,H*.10);
- for(let i=0;i<10;i++){x.strokeStyle="rgba(125,211,252,.45)";x.beginPath();
-  let r=12+((t/32+i*19)%52);
-  x.ellipse(W*(.05+.105*i),H*(.685+.018*(i%3)),r,r*.16,0,0,7);x.stroke()}
- flowers.forEach(f=>{
-  let grow=ease(Math.min(1,Math.max(0,(t-f[3])/1900)));
-  let open=ease(Math.min(1,Math.max(0,(t-f[3]-500)/1900)));
-  let cx=W*f[0]+Math.sin(t/1200+f[0]*7)*4;
-  let cy=H*.665+(H*f[1]-H*.665)*grow;
-  flower(cx,cy,f[2],open,true,t);
-  flower(cx,cy,f[2],open,false,t);
- });
- x.restore();
- // code editor at bottom, like video
- let top=H*.765;
- x.fillStyle="#0b0f14";x.fillRect(0,top,W,H-top);
- x.fillStyle="#161b22";x.fillRect(0,top,W,26);
- x.fillStyle="#0b0f14";x.fillRect(8,top+3,92,23);
- x.fillStyle="#38bdf8";x.font="12px monospace";x.fillText("lily.py",18,top+18);
- x.fillStyle="#64748b";x.fillText("bloom.py",112,top+18);
- let start=Math.floor(t/700)%code.length;
- for(let i=0;i<9;i++){
-  let line=code[(start+i)%code.length], yy=top+48+i*17;
-  if(yy>H-6)break;
-  x.fillStyle="#475569";x.font="11px monospace";
-  x.fillText(String((start+i)%code.length+1).padStart(2," "),10,yy);
-  x.fillStyle=line[1];x.fillText(line[0],38,yy);}
- if(Math.floor(t/500)%2){x.fillStyle="#e0f6ff";x.fillRect(38,top+52,7,13)}
- requestAnimationFrame(draw);
-}
-draw();
-</script></body></html>
+  x.fillStyle=flip?"rgba(45,212,191
