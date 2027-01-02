@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Blue Tulip</title>
+<style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+let c=document.getElementById('c'),x=c.getContext('2d'),W,H,t0=Date.now();
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
+let word="skybluetulip",wi=0;
+let stars=[...Array(70)].map(()=>({x:Math.random(),y:Math.random()*.62,s:Math.random()*1.8}));
+let flowers=[[.5,.40,1.35,0],[.25,.50,.88,3800],[.75,.48,.92,4400],[.09,.60,.6,5200],[.92,.61,.64,5700]];
+let code=[
+["tulip.py","#e0f6ff"],["import turtle as t","#c084fc"],["SKY = (0.22, 0.74, 0.97)","#38bdf8"],
+["PALE = (0.90, 0.98, 1.00)","#bae6fd"],["DEEP = (0.02, 0.45, 0.85)","#0ea5e9"],
+["class Tulip:","#facc15"],["    def petal(self, tilt, height):","#e2e8f0"],
+["        for i in range(80):","#94a3b8"],["            t.forward(height/80)","#e2e8f0"],
+["            t.left(tilt)","#e2e8f0"],["    def bloom(self):","#e2e8f0"],
+["        for a in [-28,-14,0,14,28]:","#94a3b8"],["            self.petal(a, 150)","#7dd3fc"],
+["pond.reflect(tulip)","#38bdf8"],["for flower in tulips:","#c084fc"],
+["    flower.bloom()","#e2e8f0"],["    water.ripple()","#7dd3fc"],["t.done()","#facc15"]];
+function ch(){return word[wi++%word.length]}
+function ease(p){return 1-Math.pow(1-p,3)}
+function tulip(cx,cy,size,open,flip,t){
+ let horizon=H*.665, Y=y=>flip?horizon+(horizon-y)*.5:y;
+ // stem
+ x.font="9px monospace";
+ for(let i=0;i<42;i++){let p=i/42;
+  let sx=cx+Math.sin(p*2.4+t/1100)*10*(1-p)*size;
+  let sy=horizon+(cy-horizon)*p;
+  x.fillStyle=flip?"rgba(45,212,191
