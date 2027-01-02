@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Blue Tulip</title>
+<style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d');
+var W=innerWidth,H=innerHeight;c.width=W;c.height=H;
+var t0=Date.now(),wi=0,last=0;
+var word="skybluetulipsbloominginthenight";
+var flowers=[[.5,.42,1.35,0],[.24,.52,.88,3500],[.76,.50,.92,4100],[.09,.61,.6,4900],[.92,.62,.64,5400]];
+var code=["tulip.py","import turtle as t","SKY=(0.22,0.74,0.97)","PALE=(0.90,0.98,1.00)",
+"DEEP=(0.02,0.45,0.85)","class Tulip:","  def petal(self,tilt,h):","    for i in range(120):",
+"      t.forward(h/120)","      t.left(tilt)","  def bloom(self):",
+"    for a in [-28,-14,0,14,28]:","      self.petal(a,150)",
+"pond.reflect(tulip)","for f in tulips:","  f.bloom()","  water.ripple()","t.done()"];
+function ch(){return word[wi++%word.length]}
+function ease(p){return p<0?0:p>1?1:1-Math.pow(1-p,3)}
+function tulip(cx,cy,size,open,flip,t){
+ var horizon=H*.665;
+ function Y(y){return flip?horizon+(horizon-y)*.5:y}
+ // thick stem, 3 letters wide
+ for(var i=0;i<44;i++){var p=i/44;
+  for(var j=-1;j<=1;j++){
+   x.fillStyle=flip?"rgba(45,212,191,.28)":(j==0?"#2dd4bf":"#0f766e");
+   x.font="8px monospace";
+   x.fillText(ch(),cx+j*7+Math.sin(p*2.4+t/1100)*9*(1-p),
+     Y(horizon+(cy-horizon)*p));}}
+ // thick leaves
+ [-1,1].forEach(function(side){
+  for(var i=0;i<36;i++){var p=i/36;
+   for(var j=0;j<3;j++){
+    x.fillStyle=flip?"rgba(45,212,191,.22)":(j==1?"#14b8a6":"#0d9488");
+    x.font="8px monospace";
+    x.fillText(ch(),cx+side*(8+p*66*size),
+      Y(horizon-6-Math.sin(p*Math.PI)*60*size+p*p*34*size+j*8*(1-p)));}}});
+ if(open<=0)return;
+ var dense=size>1?9:7; // letters across each petal
+ [[-.55,.80],[-.28,.95],[0,1.14],[.28,.95],[.55,.80]].forEach(function(pt,pi){
+  var tilt=pt[0]*open,hgt=118*size*pt[1]*open;
+  var steps=size>1?72:52;
+  for(var i=0;i<steps;i++){var p=i/steps;
+   var px=cx+Math.sin(tilt)*hgt*p+pt[0]*17*size*(1-p);
+   var py=cy-Math.cos(tilt)*hgt*p;
+   var width=Math.sin(Math.pow(p,.75)*Math.PI)*40*size;
+   if(p>.90)width*=(1-p)*7;
+   for(var k=0;k<dense;k++){
+    var j=k/(dense-1)*2-1; // -1 to 1
+    if(flip&&(i+k)%2)continue;
+    var edge=Math.abs(j);
+    x.fillStyle=flip?"rgba(56,189,248,.32)":
+      (edge<.25?"#f0faff":edge<.6?"#7dd3fc":edge<.85?"#38bdf8":"#0369a1");
+    x.font=(edge<.25?9:7.5)+"px monospace";
+    x.fillText(ch(),px+width*j,Y(py+edge*edge*14*size));}}
+ });
+ x.fillStyle="#fde68a";x.font="13px monospace";
+ x.fillText("*",cx-3,Y(cy-36*size*open));
+}
+function draw(now){
+ requestAnimationFrame(draw);
+ if(now-last<33)return; last=now; // 30fps, phone atakega nahi
+ var t=Date.now()-t0;wi=0;
+ x.fillStyle="#000008";x.fillRect(0,0,W,H);
+ for(var i=0;i<60;i++){x.fillStyle="white";
+  x.fillRect((i*97)%W,(i*57)%(H*.6),1.5,1.5)}
+ var zoom=2.4-ease(t/4200)*1.4;
+ x.save();x.translate(W/2,H*.38);x.scale(zoom,zoom);x.translate(-W/2,-H*.38);
+ x.fillStyle="#01030a";x.fillRect(-W,H*.665,W*3,H*.1);
+ x.strokeStyle="rgba(125,211,252,.45)";
+ for(var i=0;i<9;i++){var r=12+((t/32+i*19)%50);
+  x.beginPath();x.ellipse(W*(.06+.11*i),H*(.685+.018*(i%3)),r,r*.16,0,0,7);x.stroke()}
+ flowers.forEach(function(f){
+  var grow=ease((t-f[3])/1900),open=ease((t-f[3]-500)/1900);
+  var cx=W*f[0]+Math.sin(t/1200+f[0]*7)*4;
+  var cy=H*.665+(H*f[1]-H*.665)*grow;
+  tulip(cx,cy,f[2],open,true,t);
+  tulip(cx,cy,f[2],open,false,t);
+ });
+ x.restore();
+ var top=H*.765;
+ x.fillStyle="#0b0f14";x.fillRect(0,top,W,H-top);
+ x.fillStyle="#161b22";x.fillRect(0,top,W,26);
+ x.fillStyle="#38bdf8";x.font="12px monospace";x.fillText("tulip.py",18,top+18);
+ x.fillStyle="#64748b";x.fillText("bloom.py",116,top+18);
+ var start=Math.floor(t/700)%code.length;
+ x.font="11px monospace";
+ for(var i=0;i<9;i++){var yy=top+48+i*17;if(yy>H-6)break;
+  x.fillStyle="#475569";x.fillText((start+i)%code.length+1,10,yy);
+  x.fillStyle="#7dd3fc";x.fillText(code[(start+i)%code.length],38,yy);}
+}
+requestAnimationFrame(draw);
+</script></body></html>
